@@ -53,6 +53,47 @@ app.use(responseFormatter);
 app.use(expressWinstonLogger);
 
 //  Defining Routes
+/**
+ * @swagger
+ * /health:
+ *   get:
+ *     summary: Check API liveness
+ *     tags: [Health]
+ *     security: []
+ *     responses:
+ *       200:
+ *         description: The API is responding
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 status:
+ *                   type: string
+ *                   example: success
+ *                 statusCode:
+ *                   type: integer
+ *                   example: 200
+ *                 message:
+ *                   type: string
+ *                   example: OK
+ *                 data:
+ *                   type: object
+ *                   properties:
+ *                     status:
+ *                       type: string
+ *                       example: ok
+ *                     timestamp:
+ *                       type: string
+ *                       format: date-time
+ */
+app.get("/health", (req, res) => {
+  res.status(StatusCodes.OK).json({
+    status: "ok",
+    timestamp: new Date().toISOString(),
+  });
+});
+
 app.use("/", authRouter);
 app.use("/users", usersRouter);
 app.use("/", taskRouter);
