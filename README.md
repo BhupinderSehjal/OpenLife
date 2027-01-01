@@ -162,7 +162,10 @@ The Node backend loads environment variables from `.env.${NODE_ENV}`. If `NODE_E
 | `DATABASE_NAME` | MongoDB database name passed to the connection. | Use the production database name for the deployed backend. |
 | `JWT_SECRET` | Secret used to sign and verify JWT access tokens. | Use a strong, unique value. Changing it invalidates existing tokens. |
 | `JWT_ACCESS_EXPIRATION_TTL` | Access token lifetime in seconds. `3600` means one hour. | Choose a TTL that matches the production security requirements. |
+| `CORS_ORIGINS` | Comma-separated frontend origins, including scheme and port if needed. | Set to the deployed frontend origin, e.g. `https://app.example.com`. |
 | `NODE_ENV` | Selects the runtime environment and `.env.${NODE_ENV}` file name. | Set this to `production` for deployed backend runs. |
+
+For multiple frontends, set `CORS_ORIGINS=https://app.example.com,https://admin.example.com` without paths or trailing slashes. An empty or unset list allows only `http://localhost:5173` in development and no cross-origin browser reads in other environments. CORS does not replace API authentication.
 
 Production secrets should be configured in the deployment provider's environment variable settings. Do not commit real `.env` files, database credentials, JWT secrets, tokens, or production connection strings.
 
