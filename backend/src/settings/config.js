@@ -11,20 +11,17 @@ const expressWinstonLogger = require("../middleware/expressWinston.middleware.js
 const swaggerUi = require("swagger-ui-express");
 const swaggerSpecs = require("./swagger.config.js");
 
-function configureApp(app) {
+function configureApp(app, env = process.env) {
+  const allowedOrigins = (env.CORS_ORIGINS || "")
+    .split(",")
+    .map((origin) => origin.trim())
+    .filter(Boolean);
 
-// CORS options, here allowing all origins for demonstration purposes
-// For production, you should specify allowed origins to tighten security
-const corsOptions = {
-  origin: "https://app.example.com", // Set specific origin or use '*' to allow all
-  optionsSuccessStatus: 200, // some legacy browsers (IE11, various SmartTVs) choke on 204
-};
+  if (env.NODE_ENV === "development" && allowedOrigins.length === 0) {
+    allowedOrigins.push("http://localhost:5173");
+  }
 
-// Use CORS
-// Enabled for all origins
-app.use(cors());
-// Only requests from example.com
-// app.use(cors(corsOptions));
+  app.use(cors({ origin: allowedOrigins }));
 
 // Using Morgan for logging
 /**
